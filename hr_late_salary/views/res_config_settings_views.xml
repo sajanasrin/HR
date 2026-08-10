@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="hr_late_salary_config" model="ir.ui.view">
+        <field name="name">Late Salary Config Form</field>
+        <field name="model">res.config.settings</field>
+        <field name="inherit_id" ref="hr.res_config_settings_view_form"/>
+        <field name="arch" type="xml">
+            <div data-key="hr" position="inside">
+                <h2>Late Salary Deduction</h2>
+                <div class="row mt16 o_settings_container" id="late_salary_limit">
+                    <div class="col-xs-12 col-md-6 o_setting_box" id="late_salary_limit1"
+                         title="Late Coming Limit">
+                            <div class="row">
+                                <label class="col-md-3 o_light_label" string="Late Salary Limit (minutes)"
+                                       for="late_salary_limit"/>
+                                <field name="late_salary_limit" class="oe_inline"/>
+                            </div>
+                    </div>
+                </div>
+            </div>
+        </field>
+    </record>
+</odoo>

@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record model="ir.ui.view" id="view_res_company_enhanced_view">
+        <field name="name">res.company.form.inherit</field>
+        <field name="model">res.company</field>
+        <field name="inherit_id" ref="base.view_company_form"/>
+        <field name="arch" type="xml">
+            <xpath expr="//notebook" position="inside">
+                <page string="Working Hours">
+                    <group name="work_hours">
+                        <field name="resource_calendar_id"/>
+                    </group>
+                    <separator string="Shifts Available"/>
+                    <field name="shift_ids"
+                           context="{'default_company_id':id}">
+                        <tree editable="bottom">
+                            <field name="name"/>
+                            <field name="company_id" invisible="1"/>
+                            <field name="hour_from" widget="float_time"/>
+                            <field name="hour_to" widget="float_time"/>
+                        </tree>
+                    </field>
+                </page>
+            </xpath>
+        </field>
+    </record>
+</odoo>

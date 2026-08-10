@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+		
+		<record id="view_employee_form_inherit" model="ir.ui.view">
+			<field name="name">hr.employee.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_form"/>
+			<field name="arch" type="xml">
+
+				<xpath expr="//field[@name='identification_id']" position="attributes">
+                    <attribute name="string">QID</attribute>
+                </xpath>
+				<xpath expr="//field[@name='identification_id']" position="after">
+                    <field name="qid_expiry"/>
+                </xpath>
+				<xpath expr="//field[@name='passport_id']" position="after">
+                    <field name="passport_expiry"/>
+                </xpath>
+				<xpath expr="//field[@name='visa_expire']" position="after">
+                    <field name="work_permit_expiry"/>
+					<field name="health_card"/>
+					<field name="health_card_expiry"/>
+					<field name="license_no"/>
+					<field name="license_expiry"/>
+					<field name="under_expiry_state" invisible="1"/>
+                </xpath>
+			</field>
+		</record>
+		<record id="hr_kanban_view_employees_inherited" model="ir.ui.view">
+			<field name="name">hr.employee.kanban.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.hr_kanban_view_employees"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='message_needaction_counter']" position="after">
+                    <field name="under_expiry_state"/>
+                </xpath>
+				<xpath expr="//button[@name='action_unfollow']" position="inside">
+                    <span title="Expired" t-if="record.under_expiry_state.raw_value=='blocked'"><i class="glyphicon glyphicon-remove"/></span>
+                </xpath>
+				<xpath expr="//button[@name='action_follow']" position="inside">
+                    <span title="Expired" t-if="record.under_expiry_state.raw_value=='blocked'"><i class="glyphicon glyphicon-remove"/></span>
+                </xpath>
+			</field>
+		</record>
+		<record id="view_employee_tree_inherit" model="ir.ui.view">
+			<field name="name">hr.employee.tree.inherit</field>
+			<field name="model">hr.employee</field>
+			<field name="inherit_id" ref="hr.view_employee_tree"/>
+			<field name="arch" type="xml">
+				<xpath expr="//field[@name='message_needaction']" position="after">
+					<field name="under_expiry_state"/>
+                </xpath>
+			</field>
+		</record>
+
+    </data>
+</odoo>

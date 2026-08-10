@@ -1,0 +1,41 @@
+<?xml version="1.0"?>
+<odoo>
+    <!-- Employee Attendance Report  -->
+        <record id="report_employee_attendance_form" model="ir.ui.view">
+            <field name="name">report.employee.attendance.form</field>
+            <field name="model">report.employee.attendance</field>
+            <field name="arch" type="xml">
+                <form string="Employee Attendance Report">
+                    <group >
+                        <group>
+                            <field name="date_from"/>
+                            <field name="employee_id"/>
+                        </group>
+                        <group>
+                            <field name="date_to"/>
+                        </group>
+                    </group>
+                    <footer>
+                        <button name="action_print_report_attendance" type="object" string="Print PDF" class="btn-primary"/>
+                        <!-- <button name="email_report" string="Email Report" type="object" class="btn-primary"/> -->
+                        <button string="Cancel" class="btn-default" special="cancel"/>
+                    </footer>
+                </form>
+            </field>
+        </record>
+
+        <!--  Attendance Report action -->
+        <record id="report_attendance_action" model="ir.actions.act_window">
+            <field name="name">Employee Attendance Report</field>
+            <field name="res_model">report.employee.attendance</field>
+            <field name="view_type">form</field>
+            <field name="view_mode">form</field>
+            <field name="view_id" ref="report_employee_attendance_form"/>
+            <field name="target">new</field>
+        </record>
+
+    <menuitem
+            name="Attendance Report"  parent="hr.menu_human_resources_configuration" sequence="30"
+            action="report_attendance_action" id="menu_report_employee_attendance"
+        />
+</odoo>
